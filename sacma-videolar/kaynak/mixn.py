@@ -64,4 +64,4 @@ mixx=voice*.95+fx*.75+mus*.42*duck
 mixx=np.tanh(mixx[:N]*1.1)*.9;fo=int(.25*SR);mixx[-fo:]*=np.linspace(1,0,fo)
 w=wave.open(f'{EP}/mix.wav','wb');w.setparams((1,2,SR,0,'NONE',''));w.writeframes((mixx*32767).astype('<i2').tobytes());w.close()
 json.dump(dict(T=T,E=E,sc=sc,dur=DUR),open(f'{EP}/tl.json','w'),ensure_ascii=False)
-print(DUR,sc,{k:round(v,2) for k,v in E.items()})
+print(DUR,sc)

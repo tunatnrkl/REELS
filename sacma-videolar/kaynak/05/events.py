@@ -1,0 +1,15 @@
+sc=scenes(['n1','n2','n3'])
+def ufo(d,g0=7): q=tt(d);return np.sin(2*np.pi*np.cumsum(380+120*np.sin(2*np.pi*g0*q))/SR)*np.minimum(1,q*6)*np.minimum(1,(d-q)*5)
+add(fx,ufo(2.3),0,.07);add(fx,thud(),.05,.6);E['isg']=wi('hook',2);add(fx,sweep(90,50,.6,2),E['isg'],.5)
+E['tey']=wi('n1',3);add(fx,pop(260),E['tey'],.45);add(fx,thud(),T['teyze']['s']-.03,.5)
+for i in range(4): add(fx,pop(330+i*70),T['teyze']['e']+.02+i*.09,.35)
+E['bor']=wi('n2',5)
+E['n']=[round(E['bor']-.55+i*.24,2) for i in range(7)]
+for x in E['n']: add(fx,noise(.09,900,5000)*np.exp(-30*tt(.09)),x,.3)
+add(fx,sweep(70,120,.5,1),T['uzayli']['e']+.02,.3);add(fx,ding(1900,.5),T['uzayli']['s']-.05,.1)
+E['ipt']=wi('n3',4);add(fx,thud(),E['ipt'],1.0)
+E['kalk']=wi('n3',8)
+for i in range(2): add(fx,boing(.35),E['kalk']+i*.3,.25)
+E['mey']=wi('teyze2',1);add(fx,pop(220),T['teyze2']['s']-.1,.5);add(fx,thud(),E['mey']+.1,.5)
+for i,f in enumerate((392,370,349,330)): add(fx,ding(f*2,.5),T['teyze2']['e']+.02+i*.12,.13)
+MUTES=[(T['teyze']['s']-.1,T['teyze']['e']),(T['uzayli']['s']-.1,T['uzayli']['e']),(T['teyze2']['s']-.3,T['teyze2']['e'])]
