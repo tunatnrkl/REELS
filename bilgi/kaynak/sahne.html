@@ -1,0 +1,12 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:Anton;src:url(Anton.ttf)}
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:Anton;color:#fff;text-align:center}
+canvas{position:absolute;inset:0;width:1080px;height:1920px}.h{position:absolute;left:0;right:0}
+#vg{position:absolute;inset:0;background:radial-gradient(ellipse 85% 75% at 50% 48%,#0000 55%,#0009),linear-gradient(#0007,#0000 24%,#0000 62%,#0006)}
+#t{top:130px;font-size:92px;line-height:1.16;text-shadow:0 4px 0 #0008,0 10px 26px #000c}#t em{font-style:normal;color:#ffcb2e}
+#a{top:1290px;font-size:98px;line-height:1.2;-webkit-text-stroke:16px #0d0a12;paint-order:stroke fill;text-shadow:0 12px 22px #000a;letter-spacing:.5px}#a i{font-style:normal;color:#ffcb2e;display:inline-block;transform:scale(1.07)}
+.p{display:inline-block;text-shadow:none;padding:8px 40px 12px;border-radius:28px;border:3px solid #fff9;box-shadow:0 9px 0 #0007,0 18px 30px #0009,inset 0 3px 0 #fff6;font-size:56px;line-height:1.25}
+#n{top:1560px;font-size:30px;color:#fffb;text-shadow:0 2px 6px #000;letter-spacing:1px}#f{position:absolute;inset:0;background:#000;opacity:0}
+</style><div id=g></div><div id=vg></div><div class=h id=t></div><div class=h id=a></div><div class=h id=n></div><div id=f></div>
+<script type=importmap>{"imports":{"three":"./node_modules/three/build/three.module.js","a/":"./node_modules/three/examples/jsm/"}}</script>
+<script type=module>await import('./'+new URLSearchParams(location.search).get('ad')+'.js')</script>
