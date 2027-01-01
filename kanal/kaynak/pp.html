@@ -1,0 +1,17 @@
+<!doctype html><style>*{margin:0}</style><script type=importmap>{"imports":{"three":"/domino/kaynak/node_modules/three/build/three.module.js","a/":"/domino/kaynak/node_modules/three/examples/jsm/"}}</script>
+<script type=module>
+import * as T from 'three'; import { RoundedBoxGeometry } from 'a/geometries/RoundedBoxGeometry.js'; import { RoomEnvironment } from 'a/environments/RoomEnvironment.js';
+const r = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(2048, 2048); document.body.append(r.domElement); r.shadowMap.enabled = true; r.shadowMap.type = T.VSMShadowMap; r.toneMapping = T.NoToneMapping;
+const s = new T.Scene(), c = new T.PerspectiveCamera(24, 1, .1, 100); s.environment = new T.PMREMGenerator(r).fromScene(new RoomEnvironment(), .03).texture; s.environmentIntensity = .42;
+const k = document.createElement('canvas'); k.width = k.height = 512; const x = k.getContext('2d'), g = x.createRadialGradient(215, 190, 20, 256, 256, 370); g.addColorStop(0, '#ff9a3d'); g.addColorStop(.6, '#ff7a1a'); g.addColorStop(1, '#ee5a05'); x.fillStyle = g; x.fillRect(0, 0, 512, 512); const bt = new T.CanvasTexture(k); bt.colorSpace = T.SRGBColorSpace; s.background = bt;
+const L = new T.DirectionalLight('#fff', 1.75); L.position.set(-4, 6, 9); L.castShadow = true; L.shadow.mapSize.set(2048, 2048); L.shadow.radius = 14; L.shadow.blurSamples = 25; Object.assign(L.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5 }); s.add(L, new T.HemisphereLight('#fff', '#ffb070', .7));
+const wall = new T.Mesh(new T.PlaneGeometry(30, 30), new T.ShadowMaterial({ color: '#8a2b00', opacity: .42 })); wall.position.z = -1.1; wall.receiveShadow = true; s.add(wall);
+const d = new T.Group(); s.add(d); const M = (c, o) => new T.MeshPhysicalMaterial({ color: c, roughness: .28, clearcoat: 1, clearcoatRoughness: .12, ...o });
+const body = new T.Mesh(new RoundedBoxGeometry(2.1, 4, .72, 10, .26), M('#fff3dc')); body.castShadow = true; d.add(body);
+const ink = M('#1b1510'), z = .36;
+const bar = new T.Mesh(new RoundedBoxGeometry(1.5, .1, .06, 4, .03), ink); bar.position.z = z; d.add(bar);
+for (const [a, b] of [[-.46, 1.46], [.46, .54]]) { const p = new T.Mesh(new T.SphereGeometry(.27, 64, 48), ink); p.scale.z = .3; p.position.set(a, b, z); d.add(p); }
+const t = new T.Shape(), P = [[-.4, .5], [.52, 0], [-.4, -.5]], R = .13; P.forEach((p, i) => { const q = P[(i+2)%3], n = P[(i+1)%3], u = (m) => { const l = Math.hypot(m[0]-p[0], m[1]-p[1]); return [p[0]+(m[0]-p[0])/l*R, p[1]+(m[1]-p[1])/l*R]; }, A = u(q), B = u(n); i ? t.lineTo(...A) : t.moveTo(...A); t.quadraticCurveTo(p[0], p[1], ...B); });
+const tri = new T.Mesh(new T.ExtrudeGeometry(t, { depth: .1, bevelSize: .05, bevelThickness: .05, bevelSegments: 8, curveSegments: 16 }), M('#ff5a0a')); tri.scale.setScalar(1.25); tri.position.set(.0, -1, z-.02); tri.castShadow = true; d.add(tri); body.receiveShadow = true;
+d.rotation.set(-.12, -.42, .2, 'ZYX'); c.position.set(0, 0, 12.9); c.lookAt(0, 0, 0); r.render(s, c); window.ok = 1;
+</script>
