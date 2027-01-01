@@ -1,0 +1,5 @@
+{"fps":30,"launch":18,"rounds":[
+ {"name":"KOLAY","color":"#35d04f","pass":78,"len":96,"fit":61,"tol":1,"rot":[-0.10,-0.42,0.14],"spin":[0,0,0]},
+ {"name":"ORTA","color":"#ffcb2e","pass":70,"len":88,"fit":55,"tol":1,"rot":[0.16,0.50,-0.32],"spin":[0,0,1]},
+ {"name":"ZOR","color":"#ff7a1a","pass":62,"len":80,"fit":49,"tol":0,"rot":[-0.28,-0.62,0.45],"spin":[1,0,0]},
+ {"name":"İMKÂNSIZ","color":"#ff2d3f","pass":54,"len":78,"fit":44,"tol":0,"rot":[0.22,0.55,0.95],"spin":[1,0,2]}]}

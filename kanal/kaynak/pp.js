@@ -1,0 +1,4 @@
+// Depo kökünden: node kanal/kaynak/pp.js
+const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path'), root = path.join(__dirname, '../..');
+(async () => { const s = http.createServer((q, r) => fs.readFile(path.join(root, path.normalize(q.url)), (e, d) => { r.writeHead(e ? 404 : 200, { 'content-type': q.url.endsWith('.js') ? 'text/javascript' : 'text/html' }); r.end(d); })).listen(0, '127.0.0.1'); await new Promise(r => s.on('listening', r));
+  const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), p = await b.newPage({ viewport: { width: 2048, height: 2048 } }); p.on('pageerror', e => console.log(e.message)); await p.goto(`http://127.0.0.1:${s.address().port}/kanal/kaynak/pp.html`); await p.waitForFunction('window.ok', null, { timeout: 30000 }); await p.screenshot({ path: path.join(root, 'kanal/pp.png') }); await b.close(); s.close(); })();
