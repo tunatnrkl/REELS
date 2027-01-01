@@ -2,6 +2,7 @@
 python3 tas_kagit_makas.py ara                     -> heyecanlı maçları (tohum) bulur
 python3 tas_kagit_makas.py TOHUM cikti.mp4         -> video
 python3 tas_kagit_makas.py TOHUM cikti.png 1,5,9   -> önizleme
+TEMA=futbol python3 tas_kagit_makas.py ...         -> GS / FB / BJK sürümü
 """
 import sys, os, subprocess, wave, tempfile
 import numpy as np
@@ -13,6 +14,11 @@ CX, CY, R0, R1, TR = 540, 905, 496, 250, 27          # arena merkezi, ilk/son ya
 NAMES, EMO = ['TAŞ', 'KAĞIT', 'MAKAS'], ['🪨', '📄', '✂️']       # k, (k-1)'i yener; taş makası yener
 TEAM = [(112, 92, 230), (28, 172, 196), (232, 52, 72)]
 BG, INK, CREAM, YEL, RED = (255, 122, 26), (24, 20, 16), (255, 243, 220), (255, 203, 46), (214, 40, 57)
+FUT = os.environ.get('TEMA') == 'futbol'; FIELD, LINE = ((38, 32, 44), (50, 43, 58)); SHORT = NAMES
+if FUT:
+    NAMES, SHORT = ['GALATASARAY', 'FENERBAHÇE', 'BEŞİKTAŞ'], ['GS', 'FB', 'BJK']
+    TEAM = [(200, 16, 46), (255, 222, 0), (250, 250, 250)]; FIELD, LINE = (34, 128, 62), (120, 190, 134)
+    KIT = [((178, 8, 42), (253, 185, 18), (253, 185, 18)), ((255, 226, 0), (0, 35, 93), (0, 35, 93)), ((16, 16, 18), (255, 255, 255), (255, 255, 255))]  # zemin, halka, yazı
 CD = float(os.environ.get('CD', 1.1))
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -78,6 +84,11 @@ def emoji(k, s):
     im = im.crop(im.getbbox()); q = s / max(im.size); return im.resize((max(1, round(im.width * q)), max(1, round(im.height * q))), Image.LANCZOS)
 def token(k, r, flash=0):
     S = 4; n = int(r * 2 + 6); im = Image.new('RGBA', (n * S, n * S), (0, 0, 0, 0)); d = ImageDraw.Draw(im); m = n * S / 2
+    if FUT:
+        c, ring, tx = KIT[k]; d.ellipse((m - r * S, m - r * S, m + r * S, m + r * S), fill=ring); q = r * .85 * S; d.ellipse((m - q, m - q, m + q, m + q), fill=c)
+        d.text((m, m), SHORT[k], font=F(int(r * S * (1.12 if k < 2 else .86))), fill=tx, anchor='mm'); im = im.resize((n, n), Image.BOX)
+        if flash: w = Image.new('RGBA', im.size, CREAM + (0,)); w.putalpha(im.getchannel('A').point(lambda a: int(a * flash))); im.alpha_composite(w)
+        return im
     d.ellipse((m - r * S, m - r * S, m + r * S, m + r * S), fill=CREAM); q = (r - 3) * S
     d.ellipse((m - q, m - q, m + q, m + q), fill=TEAM[k]); im = im.resize((n, n), Image.BOX); e = emoji(k, r * 1.42); im.alpha_composite(e, ((n - e.width) // 2, (n - e.height) // 2))
     if flash: w = Image.new('RGBA', im.size, CREAM + (0,)); w.putalpha(im.getchannel('A').point(lambda a: int(a * flash))); im.alpha_composite(w)
@@ -93,15 +104,16 @@ def pill(d, cy, t, bg, fg):
 def frame(i):
     t = i / FPS; p, team, conv, rad = frames[min(i, len(frames) - 1)]; c = cnt[min(i, len(cnt) - 1)]; e = t - END
     im = Image.new('RGB', (W, H), BG); d = ImageDraw.Draw(im)
-    text(d, 235, [('TAŞ ', INK), ('KAĞIT ', CREAM), ('MAKAS', INK)], FT[120])
+    text(d, 235, [('GS  ', INK), ('FB  ', CREAM), ('BJK', INK)] if FUT else [('TAŞ ', INK), ('KAĞIT ', CREAM), ('MAKAS', INK)], FT[120])
     few = [k for k in range(3) if 0 < c[k] <= 4]
-    if t < WAIT: pill(d, 318, 'HANGİSİNİ TUTUYORSUN?', YEL, INK)
-    elif e >= 0: pill(d, 318, 'TUTTUĞUN KAZANDI MI?', YEL, INK)
+    if t < WAIT: pill(d, 318, 'HANGİ TAKIMI TUTUYORSUN?' if FUT else 'HANGİSİNİ TUTUYORSUN?', YEL, INK)
+    elif e >= 0: pill(d, 318, 'TAKIMIN KAZANDI MI?' if FUT else 'TUTTUĞUN KAZANDI MI?', YEL, INK)
     elif few: pill(d, 318, f'{NAMES[few[0]]}: SADECE {c[few[0]]} KALDI!', RED, CREAM)
     else: pill(d, 318, 'YAKALANAN TARAF DEĞİŞTİRİR', INK, CREAM)
     S = 2; a = Image.new('RGB', (W * S // 1, 1060 * S), BG); ad = ImageDraw.Draw(a); oy = CY - 530
-    for q, col in ((rad + 14, INK), (rad + 5, CREAM), (rad, (38, 32, 44))): ad.ellipse([(CX - q) * S, (530 - q) * S, (CX + q) * S, (530 + q) * S], fill=col)
-    for q in (.33, .66): ad.ellipse([(CX - rad * q) * S, (530 - rad * q) * S, (CX + rad * q) * S, (530 + rad * q) * S], outline=(50, 43, 58), width=6)
+    for q, col in ((rad + 14, INK), (rad + 5, CREAM), (rad, FIELD)): ad.ellipse([(CX - q) * S, (530 - q) * S, (CX + q) * S, (530 + q) * S], fill=col)
+    for q in (.33, .66): ad.ellipse([(CX - rad * q) * S, (530 - rad * q) * S, (CX + rad * q) * S, (530 + rad * q) * S], outline=LINE, width=6)
+    if FUT: ad.line([(CX - rad) * S, 530 * S, (CX + rad) * S, 530 * S], fill=LINE, width=6)
     im.paste(a.resize((W, 1060), Image.BOX), (0, oy))
     L = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ld = ImageDraw.Draw(L)
     for k in np.argsort(conv):
