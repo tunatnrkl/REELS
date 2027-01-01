@@ -153,9 +153,23 @@ def audio(path):
     for s in (0, .5, 1): add(s, note(81, .15), .25)
     add(WAIT, note(93, .4), .25); x = T(1.); add(END - 1, np.diff(r.normal(size=len(x) + 1)) * x ** 3, .07)
     add(END, kick, 1); [add(END + .06 * j, note(m, 2.4), .2, .2 + .1 * j) for j, m in enumerate([57, 64, 69, 73, 76, 81, 85])]
+    if FUT:                                                  # tribün uğultusu, sonda gol sevinci
+        x = T(.45); bang = lambda g, lo: np.fft.irfft(np.fft.rfft(r.normal(size=len(x))) / (1 + (np.fft.rfftfreq(len(x), 1 / sr) / lo) ** 2), len(x)) * np.exp(-x * 13) * g + .5 * g * np.sin(2*np.pi*(60*x + 4*(1 - np.exp(-x*30)))) * np.exp(-x * 11); lb = -1
+        for t, k, px in events:                              # her yakalamada küçük patlama
+            if t - lb > .09: lb = t; add(t, bang(.42, 900), .6, .5 + px / 1300)
+        for k in range(3):                                   # takım elenince / maç bitince büyük patlama
+            z = np.where(cnt[:, k] == 0)[0]; len(z) and add(z[0] / FPS, bang(1.2, 500), 1)
+        add(END, bang(1.8, 400), 1)
+        q = np.fft.rfft(r.normal(size=(len(mix), 2)), axis=0); f = np.fft.rfftfreq(len(mix), 1 / sr)[:, None]
+        q = np.fft.irfft(q * np.exp(-((f - 750) / 520) ** 2), len(mix), axis=0); q /= q.std(); x = np.arange(len(mix)) / sr
+        g = .018 + .03 * np.clip((x - 4) / (END - 4), 0, 1) ** 2 + .16 * np.clip((x - END) / .25, 0, 1) * np.exp(-np.clip(x - END, 0, 9) * .5); mix += q * (g * (1 + .2 * np.sin(x * 2.1)))[:, None]
     mix = np.tanh(mix[:n] * 1.4); mix *= .84 / abs(mix).max(); f = int(.5 * sr); mix[-f:] *= np.linspace(1, 0, f)[:, None]
     with wave.open(path, 'wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr); w.writeframes((mix * 32767).astype('<i2').tobytes())
 
+if OUT.endswith('.json'):                                    # 3B sahne için veri + ses
+    import json
+    json.dump(dict(end=END, total=TOTAL, wait=WAIT, win=WIN, names=NAMES, f=[[[round(float(v), 1) for v in p.ravel()], t.tolist(), [round(float(c), 3) for c in cv], round(float(q), 1)] for p, t, cv, q in frames]), open(OUT, 'w'))
+    audio(OUT.replace('veri.json', 'ses.wav')); print('bitiş', END, NAMES[WIN]); sys.exit()
 if len(sys.argv) > 3:
     ts = [float(x) for x in sys.argv[3].split(',')]; o = Image.new('RGB', (360 * len(ts), 640))
     for k, t in enumerate(ts): o.paste(Image.frombytes('RGB', (W, H), frame(int(t * FPS))).resize((360, 640), Image.LANCZOS), (360 * k, 0))
