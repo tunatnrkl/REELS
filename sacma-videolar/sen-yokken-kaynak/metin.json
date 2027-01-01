@@ -1,0 +1,90 @@
+[
+[
+"hook",
+"M3",
+1.12,
+"Buzdolabının kapısı kapanınca içeride ne oluyor?",
+"Buzdolabının kapısı kapanınca içeride ne oluyor?",
+0.35
+],
+[
+"y1",
+"F3",
+1.05,
+"Gitti mi?",
+"Gitti mi?",
+0.12
+],
+[
+"s1",
+"M1",
+1.08,
+"Gitti, gitti. Rahat olun.",
+"Gitti, gitti. Rahat olun.",
+0.3
+],
+[
+"l1",
+"M5",
+1.0,
+"Beni keseli iki ay oldu. Bir kere aramadı.",
+"Beni keseli iki ay oldu. Bir kere aramadı.",
+0.9
+],
+[
+"i1",
+"M2",
+1.05,
+"Of, yiyecek hiçbir şey yok!",
+"Of, yiyecek hiçbir şey yok!",
+1.15
+],
+[
+"s2",
+"M1",
+1.0,
+"Biz neyiz ya?",
+"Biz neyiz ya?",
+0.3
+],
+[
+"y2",
+"F3",
+1.1,
+"Üçüncü kez bakıyor! Ne değişecek acaba?",
+"Üçüncü kez bakıyor! Ne değişecek acaba?",
+0.65
+],
+[
+"i2",
+"M2",
+1.08,
+"Aa! Dondurma varmış!",
+"Aa! Dondurma varmış!",
+1.15
+],
+[
+"y3",
+"F3",
+1.05,
+"Söyleyelim mi?",
+"Söyleyelim mi?",
+0.25
+],
+[
+"l2",
+"M5",
+0.98,
+"Yok. Kendisi öğrensin.",
+"Yok. Kendisi öğrensin.",
+0.95
+],
+[
+"i3",
+"M2",
+1.05,
+"Sarma mı bu?!",
+"Sarma mı bu?!",
+1.45
+]
+]
