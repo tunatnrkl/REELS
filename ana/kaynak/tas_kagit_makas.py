@@ -156,7 +156,7 @@ def audio(path):
     if FUT:                                                  # tribün uğultusu, sonda gol sevinci
         x = T(.45); bang = lambda g, lo: np.fft.irfft(np.fft.rfft(r.normal(size=len(x))) / (1 + (np.fft.rfftfreq(len(x), 1 / sr) / lo) ** 2), len(x)) * np.exp(-x * 13) * g + .5 * g * np.sin(2*np.pi*(60*x + 4*(1 - np.exp(-x*30)))) * np.exp(-x * 11); lb = -1
         for t, k, px in events:                              # her yakalamada küçük patlama
-            if t - lb > .09: lb = t; add(t, bang(.42, 900), .6, .5 + px / 1300)
+            if t - lb > .16: lb = t; add(t, bang(.3, 900), .45, .5 + px / 1300)
         for k in range(3):                                   # takım elenince / maç bitince büyük patlama
             z = np.where(cnt[:, k] == 0)[0]; len(z) and add(z[0] / FPS, bang(1.2, 500), 1)
         add(END, bang(1.8, 400), 1)
