@@ -12,6 +12,9 @@ Bir reels oluşturmaya başlarken sohbetteki ilk mesajın en üst satırı, baş
 
 Bu satır kullanıcıya kuralların uygulandığını gösterir. Videonun içine yazılmaz.
 
+## Ayrıntılı kaynak
+Senaryoya başlamadan önce depo kökündeki `K1-REELS-KURALLARI.md` dosyasını oku. Örnekler, senaryo şablonları, güvenli alan ölçüleri ve puan kartı oradadır. Uygun şablonu seç, teslimden önce puan kartını doldur ve sonucu kullanıcıya kısaca söyle.
+
 ## Kurallar (önem sırasıyla)
 Süreler kesin sınır değil, başlangıç noktasıdır. Kullanıcının açık isteği bu listeden önce gelir.
 
