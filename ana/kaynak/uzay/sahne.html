@@ -1,0 +1,10 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:Anton;src:url(Anton.ttf)}
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:Anton;color:#fff;text-align:center}
+canvas{position:absolute;inset:0}.h{position:absolute;left:0;right:0;text-shadow:0 5px 0 #0009;white-space:nowrap}
+#t1{top:122px;font-size:80px;line-height:1.15}#t2{top:218px;font-size:104px;line-height:1.15}b{font-weight:400;color:#ffcb2e}
+#t1,#t2{-webkit-text-stroke:12px #0a0f2a;paint-order:stroke fill}#nm{top:1285px;font-size:62px}#nm span{display:inline-block;background:#ffcb2e;color:#18140f;padding:4px 34px 8px;border-radius:20px;text-shadow:none}
+#sz{top:1385px;font-size:136px;line-height:1.15}#no{top:1548px;font-size:54px}#al{top:1650px;font-size:28px;opacity:.75;text-shadow:none}#ek{position:absolute;inset:0}
+</style><div id=c></div><div id=ek></div><div class=h id=t1></div><div class=h id=t2></div><div class=h id=nm></div><div class=h id=sz></div><div class=h id=no></div><div class=h id=al>Seslendirme: yapay zekâ</div>
+<script type=importmap>{"imports":{"three":"./node_modules/three/build/three.module.js","a/":"./node_modules/three/examples/jsm/"}}</script>
+<script type=module>const m = await import('./'+new URLSearchParams(location.search).get('v')+'.js'); const { hazir } = await import('./modeller.js'); const { ren, sc, cam } = await import('./ortak.js'); await hazir(); await document.fonts.load('40px Anton', 'ĞŞİığş'); window.V = m.V; window.draw = i => { m.ciz(i/30); ren.render(sc, cam); }; draw(0); draw(0); window.ready = true;</script>
